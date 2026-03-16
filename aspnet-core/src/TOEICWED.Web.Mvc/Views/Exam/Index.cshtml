@@ -1,0 +1,122 @@
+@{
+    ViewBag.Title = "TOEIC Reading Test";
+    ViewBag.CurrentPageName = "Exam";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="~/css/exam.css" asp-append-version="true" />
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-12">
+                <h1 class="m-0 text-dark">TOEIC Reading Test</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+
+        <div class="exam-header-box">
+            <div>
+                <h2>Midterm ASP.NET MVC - Demo Interface</h2>
+                <p>Reading v03 style - Part 5 sample layout</p>
+            </div>
+
+            <div class="timer-box">
+                <span>Time Left</span>
+                <strong id="timer">75:00</strong>
+            </div>
+        </div>
+
+        <div class="exam-layout">
+            <div class="question-panel">
+                <div class="part-title">Part 5 - Incomplete Sentences</div>
+
+                <div class="question-card">
+                    <p class="question-number">101.</p>
+                    <p class="question-text">
+                        The manager asked all employees to ______ their weekly reports by Friday afternoon.
+                    </p>
+
+                    <label><input type="radio" name="q101" /> A. submit</label>
+                    <label><input type="radio" name="q101" /> B. submits</label>
+                    <label><input type="radio" name="q101" /> C. submitted</label>
+                    <label><input type="radio" name="q101" /> D. submitting</label>
+                </div>
+
+                <div class="question-card">
+                    <p class="question-number">102.</p>
+                    <p class="question-text">
+                        Customers are advised to keep their receipts in case they need to request a ______.
+                    </p>
+
+                    <label><input type="radio" name="q102" /> A. refund</label>
+                    <label><input type="radio" name="q102" /> B. reserve</label>
+                    <label><input type="radio" name="q102" /> C. replace</label>
+                    <label><input type="radio" name="q102" /> D. revision</label>
+                </div>
+
+                <div class="question-card">
+                    <p class="question-number">103.</p>
+                    <p class="question-text">
+                        Due to the weather conditions, the outdoor concert has been ______ until next Saturday.
+                    </p>
+
+                    <label><input type="radio" name="q103" /> A. postponed</label>
+                    <label><input type="radio" name="q103" /> B. prepared</label>
+                    <label><input type="radio" name="q103" /> C. promoted</label>
+                    <label><input type="radio" name="q103" /> D. provided</label>
+                </div>
+
+                <div class="action-row">
+                    <a href="/Exam/Result" class="btn-submit">Submit Test</a>
+                </div>
+            </div>
+
+            <div class="nav-panel">
+                <div class="nav-title">Question Navigator</div>
+
+                <div class="question-grid">
+                    <button type="button">101</button>
+                    <button type="button">102</button>
+                    <button type="button">103</button>
+                    <button type="button">104</button>
+                    <button type="button">105</button>
+                    <button type="button">106</button>
+                    <button type="button">107</button>
+                    <button type="button">108</button>
+                    <button type="button">109</button>
+                    <button type="button">110</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts
+{
+    <script>
+        let totalSeconds = 75 * 60;
+        const timer = document.getElementById("timer");
+
+        function updateTimer() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+
+            timer.textContent =
+                String(minutes).padStart(2, '0') + ":" + String(seconds).padStart(2, '0');
+
+            if (totalSeconds > 0) {
+                totalSeconds--;
+            }
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+}

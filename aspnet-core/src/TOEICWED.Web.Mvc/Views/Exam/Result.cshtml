@@ -1,0 +1,56 @@
+@{
+    ViewBag.Title = "Exam Result";
+    ViewBag.CurrentPageName = "Exam";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="~/css/exam.css" asp-append-version="true" />
+}
+
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-12">
+                <h1 class="m-0 text-dark">TOEIC Reading Result</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="result-page">
+            <div class="result-card">
+                <h2>Your test has been submitted successfully</h2>
+                <p class="result-subtitle">Demo result page for ASP.NET MVC midterm</p>
+
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span>Score</span>
+                        <strong>850</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Correct Answers</span>
+                        <strong>85 / 100</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Incorrect Answers</span>
+                        <strong>15</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Time Used</span>
+                        <strong>61:24</strong>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="/Exam/Index" class="btn-back">Back to Test</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
